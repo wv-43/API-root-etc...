@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title> Classement </title>
+
+<form id ="formulaire">
+  <input name="idJoueur" type="number" placeholder="ID joueur" required>
+  <input name="idJeu" type="number" placeholder="ID jeu" required>
+  <input name="score" type="number" placeholder="Score" required>
+  <button>Envoyer</button>
+</form>
+
+<pre id="liste"></pre>
+
+<script>
+    const formulaire = document.querySelector('#formulaire');
+    const liste = document.querySelector('#liste')
+
+    async function afficher() {
+        const reponse = await fetch('/scores');
+        const donnees = await reponse.json();
+        liste.textContent = JSON.stringify(donnees.scores, null, 2);
+    }
+    formulaire.addEventListener('submit', async (event) => {
+        event.preventDefault(); // empêche la page de se recharger
+        const champs = new FormData(formulaire);
+        const reponse = await fetch('/scores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            idJoueur: Number(champs.get('idJoueur')),
+            idJeu: Number(champs.get('idJeu')),
+            score: Number(champs.get('score')),
+        }),
+        });
+        if (!reponse.ok) alert((await reponse.json()).erreur);
+        await afficher();
+    });
+
+    afficher();
+</script>
+
