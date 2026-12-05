@@ -1,0 +1,176 @@
+/* Les couleurs et polices : change-les ici, toute la page suit. */
+:root {
+  color-scheme: light;
+  --fond: #f3efe7;
+  --surface: #fffdf8;
+  --encre: #1d1b18;
+  --discret: #645e54;
+  --trait: #ddd5c6;
+  --accent: #a8431c;
+  --accent-fonce: #863315;
+  --titre: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+  --texte: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  background: var(--fond);
+  color: var(--encre);
+  font: 16px/1.5 var(--texte);
+  border-top: 6px solid var(--accent);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--titre);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 64px);
+  text-transform: uppercase;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+header p {
+  margin: 8px 0 40px;
+  color: var(--discret);
+}
+
+/* Tableau à gauche, formulaire à droite. */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 40px;
+  align-items: start;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--trait);
+}
+
+th {
+  color: var(--discret);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Rang et score : la police des titres, chiffres bien alignés. */
+td:first-child,
+td:last-child {
+  font-family: var(--titre);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+/* La première place ressort. */
+tbody tr:first-child {
+  background: var(--accent);
+  color: #fff;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border-radius: 4px;
+}
+
+input {
+  background: var(--surface);
+  color: var(--encre);
+  border: 1px solid var(--trait);
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-fonce);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 24px;
+  margin: 0;
+  font-size: 14px;
+}
+
+#message.erreur {
+  color: var(--accent-fonce);
+  font-weight: 600;
+}
+
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--trait);
+  color: var(--discret);
+  font-size: 14px;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Petit écran : tout passe sur une colonne. */
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
