@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 
-const db = new DatabaseSync(':memory:'); // buffer sécuritée 
+const db = new DatabaseSync(':memory:'); // buffer delete, in-memory database, will be lost when the process exits
 
 db.exec(`
   CREATE TABLE scores (
