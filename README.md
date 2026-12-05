@@ -1,1 +1,2 @@
-# PREMIERE API on vas faire du curl + un setup complet  j ajt des details plus tard 
+# DEV : 
+Le dev se trouve dans 'API' le merge du tout fini dans 'main' 
